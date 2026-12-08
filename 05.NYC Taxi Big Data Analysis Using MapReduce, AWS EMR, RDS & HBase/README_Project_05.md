@@ -25,7 +25,6 @@ data. The six analytical questions are:
 
 The assignment also introduces AWS RDS, EMR, Apache Sqoop and HBase as
 part of the broader data-engineering workflow.
-fileciteturn17file5L1-L8
 
 ## Objectives
 
@@ -45,7 +44,6 @@ The project uses the **NYC TLC Yellow Taxi Trip Record Data for 2017**.
 The assignment provides monthly files from January through June 2017 and
 recommends using one file while developing and debugging MapReduce
 programs because the individual CSV files are large.
-fileciteturn15file9L1-L8
 
 The submitted MapReduce analysis uses:
 
@@ -55,6 +53,7 @@ yellow_tripdata_2017-05.csv
 
 Important fields include:
 
+``` text
   Field                     Use
   ------------------------- -----------------------------
   `VendorID`                Taxi technology provider
@@ -64,9 +63,10 @@ Important fields include:
   `Payment_type`            Payment method
   `Tip_amount`              Tip amount
   `Total_amount`            Total trip amount / revenue
+```
 
 The dataset documentation identifies Vendor 1 as Creative Mobile
-Technologies and Vendor 2 as VeriFone Inc. fileciteturn15file9L1-L8
+Technologies and Vendor 2 as VeriFone Inc.
 
 ## Cloud Architecture
 
@@ -95,13 +95,13 @@ NYC TLC CSV Files
 
 An EMR cluster named `MapReduce-EMR` was created as the processing
 environment. The submitted RDS documentation contains screenshots of the
-cluster configuration and AWS console state. fileciteturn17file1
+cluster configuration and AWS console state.
 
 ### Amazon RDS
 
 A MySQL RDS instance was configured as the relational storage layer. The
 documentation covers creating the RDS instance, configuring access, and
-connecting from the EMR environment. fileciteturn17file0L1-L8
+connecting from the EMR environment.
 
 ### Apache Sqoop and HBase
 
@@ -109,7 +109,7 @@ The ingestion workflow uses Sqoop to move data from the MySQL
 `NYC_TRIPS` table into an HBase table named `NYC_TRIPS_hbase`. The
 documented HBase design uses a `Trip_details` column family and a
 composite row key based on `VendorID`, pickup timestamp, and drop-off
-timestamp. fileciteturn17file6L1-L8
+timestamp.
 
 ## Task 1 --- AWS Infrastructure & RDS Setup
 
@@ -126,7 +126,7 @@ The documented setup includes:
 9.  Loading taxi data into the RDS environment.
 
 The screenshots in the submitted documentation provide evidence of the
-EMR and RDS setup. fileciteturn17file1 fileciteturn17file0
+EMR and RDS setup.
 
 ## Task 2 --- RDS to HBase Ingestion
 
@@ -145,8 +145,7 @@ HBase
 
 The submitted ingestion documentation installs the MySQL connector,
 verifies RDS connectivity, and uses Sqoop to import the `NYC_TRIPS`
-table into `NYC_TRIPS_hbase`. fileciteturn17file3L1-L8
-fileciteturn17file6L1-L8
+table into `NYC_TRIPS_hbase`.
 
 ## Task 3 --- MapReduce Environment Preparation
 
@@ -160,7 +159,7 @@ The MapReduce environment was prepared with:
 -   Pandas
 
 These prerequisites are documented before execution of the analytical
-jobs. fileciteturn17file4L1-L8
+jobs.
 
 ## Task 4 --- MapReduce Analytics
 
@@ -174,7 +173,6 @@ The documented result identifies:
 -   **Vendor 2 --- VeriFone Inc.**
 -   Reported revenue: approximately **92.90 million**
 
-fileciteturn15file0L1-L8
 
 ### 2. Pickup Location Revenue --- `mrtask_b.py`
 
@@ -186,13 +184,13 @@ The documented result identifies:
 -   **Pickup Location 132**
 -   Reported revenue: approximately **14.04 million**
 
-fileciteturn15file0L1-L8
 
 ### 3. Payment-Type Counts --- `mrtask_c.py`
 
 The program counts records by `Payment_type` and sorts the resulting
 counts.
 
+``` text
     Code Payment Type
   ------ --------------
        1 Credit card
@@ -201,9 +199,10 @@ counts.
        4 Dispute
        5 Unknown
        6 Voided trip
+```
 
 The submitted analysis reports credit card as the predominant payment
-method, followed by cash. fileciteturn16file0L1-L8
+method, followed by cash.
 
 ### 4. Average Trip Time --- `mrtask_d.py`
 
@@ -216,7 +215,7 @@ Drop-off timestamp - Pickup timestamp
 The duration is converted to minutes and aggregated by pickup location.
 The job uses a **combiner** to reduce intermediate data by aggregating
 total trip time and trip count before the reducer calculates the
-average. fileciteturn16file2L21-L48
+average.
 
 ### 5. Average Tip-to-Revenue Ratio --- `mrtask_e.py`
 
@@ -228,7 +227,6 @@ Tip-to-Revenue Ratio = Tip Amount / Total Amount
 
 and aggregates the result by pickup location before sorting the output.
 The project includes the generated sorted output in `mrtask_e.txt`.
-fileciteturn18file2L1-L8
 
 ### 6. Average Revenue Over Time --- `mrtask_f.py`
 
@@ -247,7 +245,6 @@ Average Revenue =
 
 This allows revenue to be examined by month, hour of day, and weekday.
 The submitted implementation also supports several datetime formats.
-fileciteturn18file1L1-L8
 
 ## MapReduce Concepts Demonstrated
 
@@ -269,15 +266,16 @@ analysis use additional reducer stages for maximum selection or sorting.
 ### Combiner
 
 The average-trip-time job combines partial `(total_trip_time, count)`
-values before the final reduction. fileciteturn16file2L21-L48
+values before the final reduction.
 
 ### Composite Keys
 
 Revenue-over-time analysis uses `(month, hour, weekday)` as a composite
-key. fileciteturn18file1L24-L46
+key.
 
 ## Key Results
 
+``` text
   Analysis                          Result
   --------------------------------- ------------------------------------------
   Highest-revenue vendor            Vendor 2 --- VeriFone Inc.
@@ -288,9 +286,10 @@ key. fileciteturn18file1L24-L46
   Average trip time                 Calculated by pickup location
   Tip/revenue ratio                 Calculated and sorted by pickup location
   Revenue over time                 Calculated by month × hour × weekday
+```
 
 These figures are from the submitted MapReduce analysis of the May 2017
-dataset. fileciteturn15file0L1-L8
+dataset.
 
 ## Technologies & Tools
 
@@ -316,28 +315,6 @@ dataset. fileciteturn15file0L1-L8
 -   MySQL
 -   AWS networking/security configuration
 
-## Project Files
-
-Recommended GitHub structure:
-
-``` text
-05-NYC-Taxi-Big-Data-MapReduce/
-├── mrtask_a.py
-├── mrtask_b.py
-├── mrtask_c.py
-├── mrtask_d.py
-├── mrtask_e.py
-├── mrtask_f.py
-├── mrtask_d.txt
-├── mrtask_e.txt
-├── mrtask_f.txt
-├── Problem Statement (2).pdf
-├── RDS.pdf
-├── Ingestiontask.pdf
-├── MapReducetask.pdf
-└── README.md
-```
-
 ### File Descriptions
 
 -   **`mrtask_a.py`** --- vendor-level revenue analysis.
@@ -348,42 +325,10 @@ Recommended GitHub structure:
 -   **`mrtask_f.py`** --- revenue analysis by month, hour, and weekday.
 -   **`mrtask_d.txt` / `mrtask_e.txt` / `mrtask_f.txt`** --- saved
     MapReduce outputs.
--   **`Problem Statement (2).pdf`** --- original assignment
-    requirements.
 -   **`RDS.pdf`** --- EMR/RDS setup and connectivity documentation.
 -   **`Ingestiontask.pdf`** --- RDS-to-HBase ingestion documentation.
 -   **`MapReducetask.pdf`** --- MapReduce commands and submitted
     results.
-
-## Reproduction
-
-The original project was designed for an AWS EMR environment.
-
-Example:
-
-``` bash
-python mrtask_a.py yellow_tripdata_2017-05.csv
-```
-
-For saved outputs:
-
-``` bash
-python mrtask_d.py yellow_tripdata_2017-05.csv > mrtask_d.txt
-python mrtask_e.py yellow_tripdata_2017-05.csv > mrtask_e.txt
-python mrtask_f.py yellow_tripdata_2017-05.csv > mrtask_f.txt
-```
-
-The cloud portion requires an appropriately configured AWS environment.
-AWS resources should not be recreated casually because EMR and RDS can
-incur charges; the original assignment explicitly warns about
-terminating RDS resources after use. fileciteturn17file5L1-L8
-
-## Data Availability
-
-The full NYC TLC CSV files are not included because of their size. The
-original assignment provided them as external downloads and recommended
-using one monthly file for development/testing.
-fileciteturn15file9L1-L8
 
 ## Technical Notes & Limitations
 
@@ -394,7 +339,7 @@ analytics pipeline.
 
 The submitted analytical results use the May 2017 dataset, so the
 numerical results should not be interpreted as current NYC taxi
-statistics. fileciteturn17file4L1-L8
+statistics.
 
 ### CSV Parsing
 
@@ -419,13 +364,6 @@ The submitted `mrtask_e.py` contains a reducer calculation that uses
 `len(key)` when calculating the average rather than the number of
 values. This should be reviewed before treating its output as a
 validated analytical result.
-
-### Credentials
-
-The original instructional material contains cloud/database connection
-commands. Any passwords, access keys, or other secrets visible in
-historical screenshots or documentation should be redacted before public
-GitHub publication.
 
 ### Production Relevance
 
@@ -455,15 +393,3 @@ This project demonstrates exposure to:
 -   Relational-to-NoSQL ingestion
 -   Cloud-based data processing
 -   Large-scale taxi-data analytics
-
-## Project Context
-
-This project was completed as an academic Big Data / Cloud Computing
-assignment.
-
-It belongs in the **Academic Projects** collection because it adds a
-substantially different skill set from the earlier EDA, SQL, regression,
-and classification projects:
-
-> **Distributed data processing + cloud infrastructure + data
-> ingestion + MapReduce analytics**
